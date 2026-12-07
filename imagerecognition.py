@@ -1,25 +1,35 @@
+
 import torch
-from torchvision import  models, transforms
-from torchvision.models import ResNet18_Weights
+from torchvision import models
 from PIL import Image
 
-weights = ResNet18_Weights.IMAGENET1K_V1
-model =models.regnet18(weights=weights)
+# Load pretrained ResNet-18 model
+weights = models.ResNet18_Weights.IMAGENET1K_V1
+model = models.resnet18(weights=weights)
+
+# Set model to evaluation mode
 model.eval()
 
+# Prepare image preprocessing
 preprocess = weights.transforms()
 
-img = Image.open('image.png')
+# Load image
+img = Image.open("images.jpg").convert("RGB")
 batch = preprocess(img).unsqueeze(0)
 
+# Make prediction
 with torch.no_grad():
     output = model(batch)
-    
+
+# Calculate probabilities
 probs = torch.nn.functional.softmax(output[0], dim=0)
+
+# Get predicted class
 class_id = probs.argmax().item()
-class_name = weights.meta['categories'][class_id]
-confidence = probs[class_id.item()]
+class_name = weights.meta["categories"][class_id]
 
-print (f'Prediction: {class_name} ({confidence*100:.2f}%)')
+# Get confidence score
+confidence = probs[class_id].item()
 
-#readme for this preoject: pip install torch torchvision pillow
+# Display result
+print(f"Prediction: {class_name} ({confidence * 100:.2f}%)")
