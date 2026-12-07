@@ -5,7 +5,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header('Content-type','text/plain; charset = utf-8')
         self.end_headers()
-        self.wfile.write('Hello from Vincent & Python!')
+        self.wfile.write('Hello from Vincent & Python!'.encode('utf-8'))
         
 server = HTTPServer(('localhost', 8000), Handler)
 print('Server running at http://localhost:8000')
